@@ -11,6 +11,12 @@ const activityRoutes = require("./routes/activityRoutes");
 const bookingRoutes = require("./routes/bookingRoutes");
 const roomRoutes = require("./routes/roomRoutes");
 const authRoutes = require("./routes/authRoutes");
+
+const {
+    authenticate,
+    isAdmin
+} = require("./middleware/authMiddleware");
+
 const app = express();
 
 app.use(cors({
@@ -31,6 +37,27 @@ app.get("/", (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
+
+app.get("/api/test", async (req, res) => {
+    try {
+        const [rows] = await db.query(
+            "SELECT * FROM RoomTypes"
+        );
+
+        res.json(rows);
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Database connection failed"
+        });
+    }
+});
+
+app.get("/api/admin/test", authenticate, isAdmin, (req, res) => {
+    res.json({
+        message: "Welcome Admin"
+    });
+});
 
 async function startServer() {
     try {
