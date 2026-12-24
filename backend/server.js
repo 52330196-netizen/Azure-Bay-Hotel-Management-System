@@ -4,6 +4,7 @@ const express = require("express");
 const cors = require("cors");
 const db = require("./config/db");
 
+const contactRoutes = require("./routes/contactRoutes");
 const activityRoutes = require("./routes/activityRoutes");
 const bookingRoutes = require("./routes/bookingRoutes");
 const roomRoutes = require("./routes/roomRoutes");
@@ -19,6 +20,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/activities", activityRoutes);
+app.use("/api/contact", contactRoutes);
 
 app.get("/", (req, res) => {
     res.send("Azure Bay Resort API is running");
