@@ -1,0 +1,128 @@
+.dining-page {
+  min-height: 100vh;
+  background: #faf9f6;
+  color: #123b49;
+}
+
+.dining-hero {
+  min-height: 500px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px 30px;
+  color: white;
+}
+
+.dining-hero p {
+  color: #e8dcc8;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.dining-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 60px;
+  font-weight: 500;
+  margin: 20px 0;
+}
+
+.dining-intro {
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+  padding: 65px 25px 45px;
+}
+
+.dining-intro p,
+.dining-info > p {
+  color: #299dab;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.dining-intro h2,
+.dining-info h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 40px;
+  font-weight: 500;
+  margin: 20px 0;
+}
+
+.dining-intro span,
+.dining-info > span {
+  color: #65757b;
+  line-height: 1.8;
+}
+
+.dining-content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px 25px 90px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.dining-content img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.dining-features {
+  margin: 25px 0;
+}
+
+.dining-features div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e8dcc8;
+  font-size: 14px;
+}
+
+.dining-features span {
+  color: #65757b;
+  text-align: right;
+}
+
+.dining-btn {
+  display: inline-block;
+  padding: 15px 30px;
+  background: #123b49;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.dining-btn:hover {
+  background: #299dab;
+}
+
+@media (max-width: 768px) {
+
+  .dining-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .dining-hero h1 {
+    font-size: 40px;
+  }
+
+  .dining-content img {
+    height: 300px;
+  }
+
+  .dining-intro h2,
+  .dining-info h2 {
+    font-size: 32px;
+  }
+}
