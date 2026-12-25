@@ -1,0 +1,63 @@
+.hero {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  padding: 140px 7% 80px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(10, 35, 45, 0.65),
+    rgba(10, 35, 45, 0.15)
+  );
+}
+
+.hero-content {
+  position: relative;
+  color: white;
+}
+
+.hero-label {
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(40px, 6vw, 85px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.hero h1 em {
+  color: #e8dcc8;
+}
+
+.hero-description {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 25px 0 35px;
+}
+
+.explore-btn {
+  display: inline-block;
+  background: #e8dcc8;
+  color: #123b49;
+  padding: 16px 28px;
+  font-weight: 600;
+}
+
+.explore-btn:hover {
+  background: white;
+}

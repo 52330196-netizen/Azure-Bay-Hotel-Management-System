@@ -1,0 +1,74 @@
+.booking-search {
+  position: relative;
+  z-index: 5;
+
+  width: 88%;
+  max-width: 1200px;
+  margin: -55px auto 60px;
+
+  background: white;
+  padding: 25px 30px;
+
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  box-shadow: 0 10px 35px #00000015;
+  border-radius: 5px;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  border-right: 1px solid #dddddd;
+  padding-right: 20px;
+}
+
+.search-field label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #123b49;
+}
+
+.search-field input,
+.search-field select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #123b49;
+  font-size: 16px;
+  padding: 8px 0;
+}
+
+.search-btn {
+  background: #123b49;
+  color: white;
+  border: none;
+  padding: 20px 25px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.search-btn:hover {
+  background: #299dab;
+}
+
+@media (max-width: 768px) {
+  .booking-search {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: -25px;
+  }
+
+  .search-field {
+    border-right: none;
+    border-bottom: 1px solid #dddddd;
+    padding: 10px 0;
+  }
+}
