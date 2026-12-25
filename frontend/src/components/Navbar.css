@@ -1,0 +1,135 @@
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 4%;
+  color: white;
+}
+
+/* Logo */
+
+.navbar .logo {
+  text-decoration: none;
+  color: white;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.navbar .logo h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.navbar .logo span {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #e8dcc8;
+}
+
+/* Navigation Links */
+
+.navbar .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar .nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.navbar .nav-links a:hover {
+  color: #e8dcc8;
+}
+
+/* User */
+
+.nav-user {
+  font-size: 14px;
+  color: #e8dcc8;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Logout */
+
+.logout-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 9px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Book Button */
+
+.navbar .nav-links .nav-book-btn {
+  background: #299dab;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 4px;
+}
+
+.navbar .nav-links .nav-book-btn:hover {
+  background: #238792;
+  color: white;
+}
+
+/* Mobile Menu */
+
+.mobile-menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .navbar .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #123b49;
+    padding: 25px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .navbar .nav-links.open {
+    display: flex;
+  }
+
+  .navbar .nav-book-btn {
+    text-align: center;
+  }
+}
