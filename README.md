@@ -1,173 +1,217 @@
 # Azure Bay Resort & Spa
 ## Hotel Management System
 
-Azure Bay is a full-stack hotel management system designed
-to provide customers with an online resort booking experience
-and administrators with a centralized management dashboard.
+Azure Bay is a full-stack hotel management system that allows guests to explore a beachfront resort, reserve rooms and activities, and manage their bookings. Administrators use a separate, role-protected dashboard to manage the resort's operations.
 
-## Live Website
+**Course:** CSCI426 – Advanced Web Programming, Phase 2  
+**Developed by:** Ghina Khader (52330196) – Individual project
 
-https://52330196-netizen.github.io/Azure-Bay-Hotel-Management-System/
+## Live Deployment
+
+- [Live website (GitHub Pages)](https://52330196-netizen.github.io/Azure-Bay-Hotel-Management-System/)
+- [Backend API (Render)](https://azure-bay-hotel-management-system.onrender.com/)
+- [Source code repository](https://github.com/52330196-netizen/Azure-Bay-Hotel-Management-System)
+
+The MySQL database is hosted on Railway. The backend may take longer to respond after inactivity on Render's free plan.
 
 ## Technologies Used
 
-### Frontend
-- React.js
-- JavaScript
-- HTML5
-- CSS3
-- Vite
-- React Router
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React.js, JavaScript, HTML5, CSS3, Vite, React Router |
+| Backend | Node.js, Express.js, REST API, MySQL2 |
+| Database | MySQL |
+| Authentication | JSON Web Tokens (JWT), bcrypt, role-based access control |
+| Deployment | GitHub Pages, Render, Railway |
+| Version control | Git, GitHub |
 
-### Backend
-- Node.js
-- Express.js
-- RESTful API
-- JSON Web Tokens (JWT)
-- bcrypt
-- MySQL2
+## Features
 
-### Database
-- MySQL
+### Customer
+- Register, sign in and browse rooms and suites.
+- View room information, capacity, amenities and prices.
+- Check availability by dates and guest count.
+- Make and cancel room and activity reservations.
+- View reservation history and payment status.
+- Explore dining, submit reviews and send contact messages.
 
-### Deployment
-- GitHub Pages: Frontend
-- Render: Backend
-- Railway: MySQL Database
-- Git and GitHub: Version Control
+### Administrator
+- Access a protected dashboard with statistics for rooms, customers, reservations, revenue and messages.
+- Manage room and activity bookings and their statuses.
+- Add, edit and delete room types, physical rooms and resort activities.
+- View registered customers and their reservation records.
+- Record payments and manage refunds.
+- Manage guest messages and monitor reviews.
 
-## Customer Features
+Customers and administrators use the same login page. Administrator-only features are not exposed to ordinary customers.
 
-- User registration and login
-- Browse rooms and suites
-- View room details and prices
-- Check room availability
-- Make and cancel room reservations
-- Browse and book resort activities
-- View booking history
-- View payment status
-- Submit reviews
-- Send contact messages
+## Database
 
-## Admin Features
+The relational MySQL schema contains nine tables:
 
-- Secure administrator login
-- Dashboard with hotel statistics
-- Manage room reservations
-- Manage rooms and room types
-- Manage resort activities
-- View customer information
-- Manage payment records
-- Manage contact messages
-- Manage customer reviews
+| Table | Purpose |
+| --- | --- |
+| Users | Customer and administrator accounts |
+| RoomTypes | Room categories, capacity and pricing |
+| Rooms | Physical hotel rooms |
+| Bookings | Room reservations |
+| Payments | Payment records linked to room bookings |
+| Activities | Resort activities and pricing |
+| ActivityBookings | Customer activity reservations |
+| Reviews | Ratings and comments linked to bookings |
+| ContactMessages | Guest inquiries and read status |
 
-## Database Structure
-
-The system uses nine relational database tables:
-
-1. Users
-2. RoomTypes
-3. Rooms
-4. Bookings
-5. Payments
-6. Activities
-7. ActivityBookings
-8. Reviews
-9. ContactMessages
+**Architecture:** React frontend → Express REST API → MySQL database.
 
 ## Project Structure
 
-    Azure Bay/
-    ├── backend/
-    │   ├── config/
-    │   ├── controllers/
-    │   ├── middleware/
-    │   ├── routes/
-    │   ├── server.js
-    │   └── package.json
-    ├── database/
-    │   ├── hotel.sql
-    │   └── seed.sql
-    ├── frontend/
-    │   ├── src/
-    │   │   ├── assets/
-    │   │   ├── components/
-    │   │   ├── App.jsx
-    │   │   └── main.jsx
-    │   └── package.json
-    ├── .gitignore
-    └── README.md
+```text
+Azure-Bay-Hotel-Management-System/
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+├── database/
+│   ├── hotel.sql
+│   └── seed.sql
+├── frontend/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
+├── screenshots/
+├── .gitignore
+└── README.md
+```
 
 ## Local Installation
 
-### 1. Clone the Repository
+### Prerequisites
 
-    git clone https://github.com/52330196-netizen/Azure-Bay-Hotel-Management-System.git
+Node.js, npm, Git and a running MySQL server (for example, MySQL through XAMPP).
 
-### 2. Configure the Database
+### 1. Clone the repository
 
-- Start MySQL using XAMPP.
-- Import database/hotel.sql.
-- Import database/seed.sql.
+```bash
+git clone https://github.com/52330196-netizen/Azure-Bay-Hotel-Management-System.git
+cd Azure-Bay-Hotel-Management-System
+```
 
-### 3. Configure the Backend
+### 2. Initialize the database
 
-    cd backend
-    npm install
+- Start MySQL.
+- Import `database/hotel.sql` to create the database and tables.
+- Import `database/seed.sql` to insert the initial data.
 
-Create a .env file inside the backend folder:
+### 3. Start the backend
 
-    PORT=5000
-    DB_HOST=127.0.0.1
-    DB_PORT=3308
-    DB_USER=root
-    DB_PASSWORD=
-    DB_NAME=azure_bay
-    JWT_SECRET=your_secure_random_secret
+```bash
+cd backend
+npm install
+```
 
-Adjust the database settings to match your local environment.
+Create a `backend/.env` file, using your local database settings:
 
-Start the backend:
+```env
+PORT=5000
+DB_HOST=127.0.0.1
+DB_PORT=3308
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=azure_bay
+JWT_SECRET=replace_with_a_long_random_secret
+```
 
-    npm start
+The MySQL port may be 3306 instead of 3308. Do not commit real credentials or secrets.
 
-### 4. Configure the Frontend
+```bash
+npm start
+```
 
-Open another terminal:
+The local API runs at `http://localhost:5000`. If the deployed backend configuration restricts CORS, allow the local frontend origin `http://localhost:5173` during local development.
 
-    cd frontend
-    npm install
-    npm run dev
+### 4. Start the frontend
 
-Open the local URL displayed in the terminal.
+Open a second terminal at the repository root:
 
-## System Architecture
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-React Frontend → Express REST API → MySQL Database
+Use the URL shown in the terminal. If the frontend is configured to use the deployed API, change its API base URL to `http://localhost:5000` for local testing.
 
-## Security
+## Security and Validation
 
-- Password hashing using bcrypt
-- JWT-based authentication
-- Role-based access control
-- Protected administrator routes
-- Parameterized SQL queries
-- Environment variables for sensitive credentials
+- Password hashing with bcrypt and JWT-based authentication.
+- Role-based authorization and protected administrator routes.
+- Parameterized SQL queries and relational foreign keys.
+- Database constraints for valid prices, guest counts, reservation dates and ratings.
+- Environment variables for database credentials and JWT secrets.
 
-## Payment Management
+Administrator evaluation credentials are provided privately. Payments are recorded for management purposes; the project does not process real online card transactions.
 
-The system supports recording and tracking hotel payments.
-It does not process real online card transactions.
+## Screenshots
 
-## Deployment Note
+### Customer website
 
-The backend is hosted on Render's free plan.
-The first request after inactivity may take longer to respond.
+#### Home page
+![Home page](screenshots/home.webp)
 
-Administrator credentials are provided privately for evaluation.
+#### Rooms and suites
+![Rooms and suites](screenshots/rooms.webp)
 
-## Project Purpose
+#### Room details and amenities
+![Room amenities](screenshots/room-amenities.webp)
 
-This project was developed for academic purposes to demonstrate
-full-stack web development, relational database management,
-authentication, RESTful API integration, and cloud deployment.
+#### Room reservation
+![Room reservation](screenshots/booking.webp)
+
+#### Activities
+![Activities](screenshots/activities.webp)
+
+#### My bookings
+![Room reservations](screenshots/my-bookings.webp)
+
+#### Authentication
+![Login](screenshots/login.webp)
+
+Additional views: [Registration](screenshots/register.webp) · [Room details](screenshots/room-details.webp) · [Dining](screenshots/dining.webp) · [Contact](screenshots/contact.webp) · [Activity reservations](screenshots/my-activity-bookings.webp).
+
+### Administrator dashboard
+
+#### Dashboard overview
+![Dashboard overview](screenshots/admin-dashboard.webp)
+
+#### Manage bookings
+![Manage bookings](screenshots/admin-bookings.webp)
+
+#### Manage room types
+![Manage room types](screenshots/admin-room-types.webp)
+
+#### Manage activities
+![Manage activities](screenshots/admin-activities.webp)
+
+#### Payments
+![Manage payments](screenshots/admin-payments.webp)
+
+Additional views: [Customers](screenshots/admin-customers.webp) · [Messages](screenshots/admin-messages.webp) · [Reviews](screenshots/admin-reviews.webp).
+
+Personal information in screenshots has been obscured for privacy.
+
+## Future Improvements
+
+- Email and SMS notifications for reservations.
+- Integration with a secure online payment provider.
+- More advanced reporting and occupancy analytics.
+- Automated testing and enhanced accessibility.
+
+## Individual Contribution
+
+This is an individual academic project. Ghina Khader was responsible for the frontend, backend, database integration, version control, deployment and documentation.
