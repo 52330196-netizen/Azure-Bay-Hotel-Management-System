@@ -19,11 +19,17 @@ const {
 
 const app = express();
 
+// CORS Configuration
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: [
+        "http://localhost:5173",
+        process.env.FRONTEND_URL
+    ].filter(Boolean)
 }));
 
 app.use(express.json());
+
+// API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/bookings", bookingRoutes);
@@ -32,12 +38,12 @@ app.use("/api/contact", contactRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/admin", adminRoutes);
 
+// Home Route
 app.get("/", (req, res) => {
     res.send("Azure Bay Resort API is running");
 });
 
-const PORT = process.env.PORT || 5000;
-
+// Database Connection Test
 app.get("/api/test", async (req, res) => {
     try {
         const [rows] = await db.query(
@@ -53,12 +59,16 @@ app.get("/api/test", async (req, res) => {
     }
 });
 
+// Admin Authorization Test
 app.get("/api/admin/test", authenticate, isAdmin, (req, res) => {
     res.json({
         message: "Welcome Admin"
     });
 });
 
+const PORT = process.env.PORT || 5000;
+
+// Start Server
 async function startServer() {
     try {
         if (!process.env.JWT_SECRET) {
@@ -69,7 +79,7 @@ async function startServer() {
 
         console.log("Database connected successfully");
 
-        app.listen(PORT, () => {
+        app.listen(PORT, "0.0.0.0", () => {
             console.log(`Server running on port ${PORT}`);
         });
 
