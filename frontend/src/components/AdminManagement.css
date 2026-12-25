@@ -1,0 +1,404 @@
+/* Tabs */
+
+.admin-tabs {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #e8dcc8;
+}
+
+.admin-tabs button {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 15px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #65757b;
+  cursor: pointer;
+}
+
+.admin-tabs button.active {
+  color: #299dab;
+  border-bottom-color: #299dab;
+  font-weight: 600;
+}
+
+/* Toolbar */
+
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.admin-toolbar input,
+.admin-toolbar select {
+  padding: 13px 15px;
+  border: 1px solid #e8dcc8;
+  border-radius: 5px;
+  background: white;
+  color: #123b49;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.admin-toolbar input {
+  width: 350px;
+  max-width: 100%;
+}
+
+.admin-toolbar input:focus,
+.admin-toolbar select:focus {
+  border-color: #299dab;
+}
+
+/* Customer */
+
+.admin-customer-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-customer-cell small {
+  color: #65757b;
+  font-size: 12px;
+}
+
+.admin-customer-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-customer-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #e1f1f5;
+  color: #123b49;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+/* Actions */
+
+.admin-action-select {
+  padding: 9px 12px;
+  background: white;
+  color: #123b49;
+  border: 1px solid #e8dcc8;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.admin-action-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-no-action {
+  color: #999999;
+  font-size: 12px;
+}
+
+/* Messages */
+
+.admin-success {
+  background: #e7f4ed;
+  color: #28764c;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.admin-management .admin-error {
+  margin-bottom: 20px;
+}
+
+.admin-table-heading > span {
+  color: #65757b;
+  font-size: 13px;
+}
+
+/* Shared Buttons */
+
+.admin-primary-btn {
+  background: #299dab;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-primary-btn:hover {
+  background: #238792;
+}
+
+.admin-edit-btn {
+  background: #e1f1f5;
+  color: #23778b;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-delete-btn {
+  background: #fceaea;
+  color: #a83232;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+  .admin-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-toolbar input {
+    width: 100%;
+  }
+
+  .admin-tabs button {
+    padding: 12px;
+    font-size: 12px;
+  }
+}
+
+/* CRUD Forms */
+
+.admin-form-card {
+  background: white;
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.admin-form-card h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 500;
+  margin: 0 0 25px;
+}
+
+.admin-form-card fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.admin-form-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #123b49;
+}
+
+.admin-form-field input:not([type="checkbox"]),
+.admin-form-field select,
+.admin-form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #e8dcc8;
+  border-radius: 5px;
+  background: #faf9f6;
+  color: #123b49;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.admin-form-field input:focus,
+.admin-form-field select:focus,
+.admin-form-field textarea:focus {
+  border-color: #299dab;
+}
+
+.admin-form-field textarea {
+  resize: vertical;
+}
+
+.admin-form-field input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #299dab;
+  cursor: pointer;
+}
+
+.admin-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.admin-secondary-btn {
+  padding: 12px 20px;
+  border: 1px solid #e8dcc8;
+  border-radius: 5px;
+  background: white;
+  color: #123b49;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-secondary-btn:hover {
+  background: #faf9f6;
+}
+
+.admin-row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-management button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Room and activity statuses */
+
+.admin-status.available {
+  background: #e7f4ed;
+  color: #28764c;
+}
+
+.admin-status.maintenance {
+  background: #fff2d9;
+  color: #996b16;
+}
+
+.admin-status.inactive {
+  background: #eeeeee;
+  color: #666666;
+}
+
+@media (max-width: 600px) {
+
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-card {
+    padding: 18px;
+  }
+
+  .admin-form-actions {
+    flex-direction: column;
+  }
+}
+
+/* Messages and Reviews */
+
+.admin-message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-message-card {
+  background: white;
+  border: 1px solid #e8dcc8;
+  border-radius: 8px;
+  padding: 25px;
+}
+
+.admin-message-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.admin-message-top h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.admin-message-top p {
+  color: #65757b;
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.admin-message-top small {
+  color: #999;
+  font-size: 12px;
+}
+
+.admin-message-card h4 {
+  margin-bottom: 12px;
+}
+
+.admin-message-body {
+  color: #65757b;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 20px;
+}
+
+.admin-status.unread {
+  background: #fff2d9;
+  color: #996b16;
+}
+
+.admin-status.read,
+.admin-status.refunded {
+  background: #eeeeee;
+  color: #666666;
+}
+
+.review-stars {
+  color: #c69a45;
+  font-size: 22px;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+
+  .admin-message-card {
+    padding: 18px;
+  }
+
+  .admin-message-top {
+    flex-wrap: wrap;
+  }
+}
