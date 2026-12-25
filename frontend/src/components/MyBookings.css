@@ -1,0 +1,336 @@
+.my-bookings-page {
+  min-height: 100vh;
+  background: #faf9f6;
+  color: #123b49;
+}
+
+/* Header */
+
+.my-bookings-header {
+  background: #123b49;
+  text-align: center;
+  padding: 150px 20px 65px;
+  color: white;
+}
+
+.my-bookings-header p {
+  color: #e8dcc8;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.my-bookings-header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 48px;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.my-bookings-header span {
+  color: #d5dfe2;
+  font-size: 15px;
+}
+
+/* Container */
+
+.my-bookings-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 50px 25px 80px;
+}
+
+.my-bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Booking Card */
+
+.my-booking-card {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  background: white;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(18, 59, 73, 0.05);
+}
+
+.my-booking-card > img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+}
+
+.my-booking-info {
+  padding: 25px;
+}
+
+.my-booking-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.booking-reference {
+  font-size: 13px;
+  color: #65757b;
+}
+
+.my-booking-info h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+/* Booking Status */
+
+.booking-status {
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.booking-status.pending {
+  background: #fff2d9;
+  color: #996b16;
+}
+
+.booking-status.confirmed {
+  background: #e7f4ed;
+  color: #28764c;
+}
+
+.booking-status.cancelled {
+  background: #fceaea;
+  color: #a83232;
+}
+
+.booking-status.checked_in {
+  background: #e1f1f5;
+  color: #23778b;
+}
+
+.booking-status.checked_out {
+  background: #eeeeee;
+  color: #666666;
+}
+
+/* Booking Details */
+
+.my-booking-details {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.my-booking-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.my-booking-details span,
+.my-booking-bottom span {
+  font-size: 13px;
+  color: #65757b;
+}
+
+.my-booking-details strong {
+  font-size: 14px;
+}
+
+/* Bottom */
+
+.my-booking-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e8dcc8;
+  margin-top: 25px;
+  padding-top: 20px;
+  gap: 15px;
+}
+
+.my-booking-bottom h3 {
+  font-size: 26px;
+  color: #299dab;
+  margin: 5px 0 0;
+}
+
+.cancel-booking-btn {
+  background: transparent;
+  border: 1px solid #b94b4b;
+  color: #b94b4b;
+  padding: 11px 18px;
+  border-radius: 5px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cancel-booking-btn:hover {
+  background: #b94b4b;
+  color: white;
+}
+
+.cancel-booking-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Empty State */
+
+.empty-bookings {
+  text-align: center;
+  background: white;
+  padding: 60px 25px;
+  border: 1px solid #e8dcc8;
+  border-radius: 10px;
+}
+
+.empty-bookings h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.empty-bookings p {
+  color: #65757b;
+  margin: 20px 0 30px;
+}
+
+.explore-rooms-btn {
+  display: inline-block;
+  background: #299dab;
+  color: white;
+  padding: 14px 25px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+/* Messages */
+
+.my-bookings-error,
+.my-bookings-success {
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.my-bookings-error {
+  background: #fceaea;
+  color: #a83232;
+}
+
+.my-bookings-success {
+  background: #e7f4ed;
+  color: #28764c;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+
+  .my-booking-card {
+    grid-template-columns: 1fr;
+  }
+
+  .my-booking-card > img {
+    height: 250px;
+    min-height: 0;
+  }
+
+  .my-booking-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .my-bookings-header h1 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .my-booking-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .my-booking-info {
+    padding: 20px;
+  }
+}
+
+.booking-tabs {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 35px;
+  border-bottom: 1px solid #e8dcc8;
+}
+
+.booking-tabs button {
+  padding: 15px 25px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #65757b;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.booking-tabs button.active {
+  color: #299dab;
+  border-bottom-color: #299dab;
+  font-weight: 600;
+}
+
+.booking-status.completed {
+  background: #e7f4ed;
+  color: #28764c;
+}
+
+@media (max-width: 480px) {
+  .booking-tabs button {
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+
+.booking-payment-status {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.booking-payment-status.paid {
+  color: #28764c;
+}
+
+.booking-payment-status.unpaid {
+  color: #996b16;
+}
+
+.booking-review-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e8dcc8;
+}
+
+.review-completed {
+  color: #28764c;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.booking-tabs button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
