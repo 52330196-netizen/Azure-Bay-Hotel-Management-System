@@ -1,0 +1,157 @@
+.rooms-page {
+  background: #faf9f6;
+  min-height: 100vh;
+}
+
+.rooms-header {
+  background: #123b49;
+  color: white;
+  text-align: center;
+  padding: 170px 20px 80px;
+}
+
+.rooms-header p {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #e8dcc8;
+  margin-bottom: 20px;
+}
+
+.rooms-header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 65px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.rooms-header span {
+  font-size: 16px;
+  color: #eeeeee;
+}
+
+.rooms-section {
+  width: 88%;
+  max-width: 1400px;
+  margin: 60px auto;
+}
+
+.rooms-filter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.rooms-filter h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.rooms-filter select {
+  padding: 12px 20px;
+  border: 1px solid #dddddd;
+  background: white;
+  color: #123b49;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+}
+
+.room-card {
+  background: white;
+  border: 1px solid #eeeeee;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #00000010;
+}
+
+.room-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.room-info {
+  padding: 25px;
+}
+
+.room-info h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.room-info p {
+  color: #777777;
+  line-height: 1.7;
+}
+
+.room-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+  font-size: 13px;
+  color: #666666;
+}
+
+.room-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #eeeeee;
+}
+
+.room-price strong {
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.room-price span {
+  font-size: 13px;
+  color: #888888;
+}
+
+.details-btn {
+  background: #123b49;
+  color: white;
+  padding: 13px 20px;
+  font-size: 14px;
+}
+
+.details-btn:hover {
+  background: #299dab;
+}
+
+@media (max-width: 768px) {
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rooms-filter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rooms-header h1 {
+    font-size: 45px;
+  }
+
+  .room-card img {
+    height: 230px;
+  }
+}
